@@ -1,0 +1,31 @@
+{
+  "name": "mcpappfoundry",
+  "version": "0.1.0",
+  "description": "Scaffold Model Context Protocol (MCP) apps from the MCPAppsFoundry templates.",
+  "type": "module",
+  "bin": {
+    "mcpappfoundry": "bin/index.mjs"
+  },
+  "files": [
+    "bin",
+    "templates",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "scaffold",
+    "cli",
+    "template"
+  ],
+  "homepage": "https://mcpappsfoundry.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mcpappsfoundry/mcpapps"
+  },
+  "license": "MIT"
+}

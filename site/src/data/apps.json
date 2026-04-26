@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "filesystem",
+    "name": "Filesystem",
+    "tagline": "Read, write, and search files via MCP — sandboxed to a configurable root.",
+    "description": "Reference MCP server providing safe filesystem access scoped to a directory root. Tools include read_file, write_file, list_directory, search, and move_file. Path traversal is blocked at the boundary.",
+    "category": "developer-tools",
+    "serverType": "server",
+    "transports": ["stdio"],
+    "tools": [
+      { "name": "read_file", "description": "Read the contents of a file" },
+      { "name": "write_file", "description": "Write contents to a file" },
+      { "name": "list_directory", "description": "List entries in a directory" },
+      { "name": "search_files", "description": "Search for files by glob pattern" },
+      { "name": "move_file", "description": "Move or rename a file" }
+    ],
+    "repoUrl": "https://github.com/modelcontextprotocol/servers",
+    "homepage": "https://modelcontextprotocol.io",
+    "license": "MIT",
+    "language": "TypeScript",
+    "author": {
+      "name": "Model Context Protocol",
+      "githubLogin": "modelcontextprotocol",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/182288589?v=4"
+    },
+    "stars": 12400,
+    "installCommand": "npx -y @modelcontextprotocol/server-filesystem /path/to/root",
+    "packageName": "@modelcontextprotocol/server-filesystem",
+    "featured": true,
+    "approvedAt": "2026-04-01T12:00:00.000Z",
+    "updatedAt": "2026-04-20T12:00:00.000Z"
+  },
+  {
+    "slug": "github",
+    "name": "GitHub",
+    "tagline": "Read repos, issues, and PRs — and create them — through the GitHub API.",
+    "description": "Official MCP server for GitHub. Authenticated tools cover repository search, file reads, issue and PR CRUD, and branch operations. Auth is via a personal access token configured per-server.",
+    "category": "developer-tools",
+    "serverType": "server",
+    "transports": ["stdio"],
+    "tools": [
+      { "name": "search_repositories", "description": "Search GitHub repos" },
+      { "name": "get_file_contents", "description": "Read a file from a repo" },
+      { "name": "create_issue", "description": "Open an issue on a repo" },
+      { "name": "create_pull_request", "description": "Open a PR on a repo" },
+      { "name": "list_commits", "description": "List commits on a branch" }
+    ],
+    "repoUrl": "https://github.com/modelcontextprotocol/servers",
+    "homepage": "https://modelcontextprotocol.io",
+    "license": "MIT",
+    "language": "TypeScript",
+    "author": {
+      "name": "Model Context Protocol",
+      "githubLogin": "modelcontextprotocol",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/182288589?v=4"
+    },
+    "stars": 12400,
+    "installCommand": "npx -y @modelcontextprotocol/server-github",
+    "packageName": "@modelcontextprotocol/server-github",
+    "featured": true,
+    "approvedAt": "2026-04-02T12:00:00.000Z",
+    "updatedAt": "2026-04-22T12:00:00.000Z"
+  },
+  {
+    "slug": "postgres",
+    "name": "Postgres",
+    "tagline": "Query and inspect Postgres databases over MCP with read-only safety.",
+    "description": "MCP server for Postgres. Provides schema introspection and parameterized read-only queries by default. Mutating operations require an explicit per-tool opt-in flag at server start.",
+    "category": "data",
+    "serverType": "server",
+    "transports": ["stdio"],
+    "tools": [
+      { "name": "query", "description": "Run a parameterized SQL query" },
+      { "name": "list_tables", "description": "List tables in the database" },
+      { "name": "describe_table", "description": "Describe columns and indexes for a table" }
+    ],
+    "repoUrl": "https://github.com/modelcontextprotocol/servers",
+    "license": "MIT",
+    "language": "TypeScript",
+    "author": {
+      "name": "Model Context Protocol",
+      "githubLogin": "modelcontextprotocol",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/182288589?v=4"
+    },
+    "stars": 12400,
+    "installCommand": "npx -y @modelcontextprotocol/server-postgres postgres://...",
+    "packageName": "@modelcontextprotocol/server-postgres",
+    "featured": true,
+    "approvedAt": "2026-04-03T12:00:00.000Z",
+    "updatedAt": "2026-04-22T12:00:00.000Z"
+  },
+  {
+    "slug": "slack",
+    "name": "Slack",
+    "tagline": "Read channels, send messages, and search history with bot-token auth.",
+    "description": "MCP server for Slack. Wraps the Slack Web API with tools for channel listing, message search, sending messages, and reactions. Requires a Slack bot token with the appropriate scopes.",
+    "category": "communication",
+    "serverType": "server",
+    "transports": ["stdio"],
+    "tools": [
+      { "name": "list_channels", "description": "List public channels in the workspace" },
+      { "name": "send_message", "description": "Send a message to a channel" },
+      { "name": "search_messages", "description": "Search the workspace message history" }
+    ],
+    "repoUrl": "https://github.com/modelcontextprotocol/servers",
+    "license": "MIT",
+    "language": "TypeScript",
+    "author": {
+      "name": "Model Context Protocol",
+      "githubLogin": "modelcontextprotocol",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/182288589?v=4"
+    },
+    "stars": 12400,
+    "installCommand": "npx -y @modelcontextprotocol/server-slack",
+    "packageName": "@modelcontextprotocol/server-slack",
+    "featured": false,
+    "approvedAt": "2026-04-05T12:00:00.000Z",
+    "updatedAt": "2026-04-23T12:00:00.000Z"
+  },
+  {
+    "slug": "puppeteer",
+    "name": "Puppeteer",
+    "tagline": "Drive a headless browser — navigate, click, and screenshot pages.",
+    "description": "MCP server wrapping Puppeteer. Tools include navigate, click, type, screenshot, and read_text. Useful for browsing the public web from inside a model session, for tests, or for scraping.",
+    "category": "automation",
+    "serverType": "server",
+    "transports": ["stdio"],
+    "tools": [
+      { "name": "navigate", "description": "Open a URL in the browser" },
+      { "name": "click", "description": "Click a CSS selector" },
+      { "name": "screenshot", "description": "Take a PNG screenshot of the page" },
+      { "name": "evaluate", "description": "Run a JS snippet in page context" }
+    ],
+    "repoUrl": "https://github.com/modelcontextprotocol/servers",
+    "license": "MIT",
+    "language": "TypeScript",
+    "author": {
+      "name": "Model Context Protocol",
+      "githubLogin": "modelcontextprotocol",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/182288589?v=4"
+    },
+    "stars": 12400,
+    "installCommand": "npx -y @modelcontextprotocol/server-puppeteer",
+    "packageName": "@modelcontextprotocol/server-puppeteer",
+    "featured": false,
+    "approvedAt": "2026-04-08T12:00:00.000Z",
+    "updatedAt": "2026-04-24T12:00:00.000Z"
+  },
+  {
+    "slug": "memory",
+    "name": "Memory",
+    "tagline": "Persistent, structured memory for Claude — knowledge graphs across sessions.",
+    "description": "MCP server providing a persistent memory store backed by an entity-relation graph. Tools let the model write entities, relate them, and recall them later. Storage is local JSON by default.",
+    "category": "ai",
+    "serverType": "server",
+    "transports": ["stdio"],
+    "tools": [
+      { "name": "create_entities", "description": "Create or update memory entities" },
+      { "name": "create_relations", "description": "Relate entities to each other" },
+      { "name": "search_nodes", "description": "Search entities by name or property" }
+    ],
+    "repoUrl": "https://github.com/modelcontextprotocol/servers",
+    "license": "MIT",
+    "language": "TypeScript",
+    "author": {
+      "name": "Model Context Protocol",
+      "githubLogin": "modelcontextprotocol",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/182288589?v=4"
+    },
+    "stars": 12400,
+    "installCommand": "npx -y @modelcontextprotocol/server-memory",
+    "packageName": "@modelcontextprotocol/server-memory",
+    "featured": true,
+    "approvedAt": "2026-04-10T12:00:00.000Z",
+    "updatedAt": "2026-04-25T12:00:00.000Z"
+  }
+]
